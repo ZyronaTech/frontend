@@ -2,7 +2,6 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { HOME } from './store/authSlice'
 import ProtectedRoute from './components/layout/ProtectedRoutes'
-import UserLayout from './components/layout/UserLayout'
 import Layout from './components/Layout'
 import Login from './pages/auth/Login'
 import Home from './pages/user/Home'
@@ -19,7 +18,7 @@ export default function App() {
   const home = <Navigate to={HOME[role] || '/login'} replace />
   return <BrowserRouter><Routes>
     <Route path="/login" element={<Login />} />
-    <Route element={<ProtectedRoute role="citizen" />}><Route element={<UserLayout />}>
+    <Route element={<ProtectedRoute role="citizen" />}><Route element={<Layout />}>
       <Route path="/dashboard" element={<Home />} />
       <Route path="/report" element={<Report />} />
       <Route path="/track" element={<Track />} />

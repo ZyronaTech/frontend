@@ -11,7 +11,7 @@ export const complaintStatuses = [
 
 export const getStatusStyle = (status) => {
     const styles = {
-        Pending: "bg-amber-100 text-amber-700",
+        Pending: "bg-red-100 text-red-700",
         "In Progress": "bg-blue-100 text-blue-700",
         Assigned: "bg-sky-100 text-sky-700",
         "Manual Review": "bg-purple-100 text-purple-700",

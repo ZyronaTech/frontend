@@ -5,9 +5,9 @@ function AISuggestion({ suggestion, onApply }) {
     if (!suggestion) return null;
 
     return (
-        <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5">
+        <div className="rounded-lg border border-blue-200 bg-blue-50 p-5">
             <div className="mb-4 flex items-center gap-2">
-                <div className="rounded-lg bg-blue-100 p-2 text-blue-700">
+                <div className="rounded-lg bg-blue-100 p-2 text-brand">
                     <Sparkles size={20} />
                 </div>
 
@@ -44,7 +44,7 @@ function AISuggestion({ suggestion, onApply }) {
             <button
                 type="button"
                 onClick={onApply}
-                className="mt-4 flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                className="mt-4 flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand"
             >
                 <CheckCircle2 size={17} />
                 Apply suggestions

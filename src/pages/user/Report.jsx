@@ -152,6 +152,11 @@ function Report() {
             errors.location = "Please enter the complaint location.";
         }
 
+        const { latText, lngText, latitude } = formData.location;
+        if ((latText || lngText) && latitude === null) {
+            errors.location = "Enter a valid latitude and longitude, or leave both empty.";
+        }
+
         if (imageError) {
             errors.image = imageError;
         }
@@ -250,7 +255,7 @@ function Report() {
 
             {/* Page heading */}
             <div className="min-w-0">
-                <p className="mb-2 text-xs font-semibold tracking-wider text-blue-600 sm:text-sm">
+                <p className="mb-2 text-xs font-semibold tracking-wider text-brand sm:text-sm">
                     CITIZEN SERVICES
                 </p>
 
@@ -268,7 +273,7 @@ function Report() {
                 <div
                     role="status"
                     aria-live="polite"
-                    className="rounded-2xl border border-green-200 bg-green-50 p-4 sm:p-5"
+                    className="rounded-lg border border-green-200 bg-green-50 p-4 sm:p-5"
                 >
                     <div className="flex items-start gap-3">
                         <CheckCircle2
@@ -302,7 +307,7 @@ function Report() {
                 onSubmit={handleSubmit}
                 noValidate
                 aria-label="Report a complaint form"
-                className="min-w-0 space-y-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8"
+                className="min-w-0 space-y-6 rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:p-8"
             >
 
                 {/* Category */}
@@ -428,7 +433,7 @@ function Report() {
                                         updateField("severity", severity)
                                     }
                                     className={`min-h-11 rounded-xl border px-2 py-3 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:px-3 sm:text-sm ${selected
-                                        ? "border-blue-600 bg-blue-50 text-blue-700 ring-2 ring-blue-100"
+                                        ? "border-brand bg-blue-50 text-brand ring-2 ring-blue-100"
                                         : "border-slate-200 text-slate-600 hover:border-blue-300"
                                         }`}
                                 >
@@ -505,7 +510,7 @@ function Report() {
                     <button
                         type="button"
                         onClick={handleGenerateSuggestion}
-                        className="flex min-h-11 w-full items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:w-fit"
+                        className="flex min-h-11 w-full items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-brand transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:w-fit"
                     >
                         ✨ Generate Smart Suggestions
                     </button>
@@ -518,11 +523,11 @@ function Report() {
 
                 {/* Similar complaints */}
                 {formData.category && (
-                    <div className="min-w-0 rounded-2xl border border-slate-200 p-4 sm:p-5">
+                    <div className="min-w-0 rounded-lg border border-slate-200 p-4 sm:p-5">
                         <div className="mb-4 flex items-center gap-2">
                             <Users
                                 size={20}
-                                className="shrink-0 text-blue-600"
+                                className="shrink-0 text-brand"
                             />
 
                             <h3 className="text-sm font-bold text-slate-800 sm:text-base">
@@ -561,7 +566,7 @@ function Report() {
                                             onClick={() =>
                                                 handleSupportComplaint(complaint.id)
                                             }
-                                            className="min-h-10 w-full shrink-0 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:bg-slate-400 sm:w-auto"
+                                            className="min-h-10 w-full shrink-0 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:bg-slate-400 sm:w-auto"
                                         >
                                             {supportedIds.includes(complaint.id)
                                                 ? "Supported"
@@ -597,7 +602,7 @@ function Report() {
                     <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
                     >
                         <Send size={18} />
 

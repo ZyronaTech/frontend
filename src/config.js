@@ -5,4 +5,6 @@ export const SITE = {
   app: 'FixProof Grievance Administration',
   helpline: '[Helpline number]',
   email: '[Official email]',
+  // Admin map is locked to this area. bounds: [south-west, north-east]
+  map: { name: 'Solapur', center: [17.6599, 75.9064], bounds: [[17.59, 75.83], [17.73, 75.99]] },
 }

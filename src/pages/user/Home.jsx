@@ -16,9 +16,9 @@ import {
 
 // Complaint status styles
 const statusStyles = {
-    Pending: "bg-amber-50 text-amber-700",
+    Pending: "bg-red-50 text-red-700",
     Assigned: "bg-purple-50 text-purple-700",
-    "In Progress": "bg-blue-50 text-blue-700",
+    "In Progress": "bg-blue-50 text-brand",
     Resolved: "bg-green-50 text-green-700",
     "Manual Review": "bg-purple-50 text-purple-700",
 };
@@ -31,7 +31,7 @@ function Home() {
     const notifications = notes.slice(0, 3).map((n) => ({ title: n.title, description: n.message, time: new Date(n.createdAt).toLocaleDateString("en-IN"), icon: Bell }));
     const stats = [
         { label: "Total Complaints", value: complaints.length, icon: FileText, color: "blue", note: "All submitted complaints" },
-        { label: "Pending", value: count("Pending"), icon: Clock3, color: "amber", note: "Waiting for assignment" },
+        { label: "Pending", value: count("Pending"), icon: Clock3, color: "red", note: "Waiting for assignment" },
         { label: "In Progress", value: count("In Progress"), icon: LoaderCircle, color: "cyan", note: "Work currently underway" },
         { label: "Resolved", value: count("Resolved"), icon: CheckCircle2, color: "green", note: "Approved with proof" },
     ];
@@ -40,7 +40,7 @@ function Home() {
         <div className="w-full min-w-0 space-y-5 sm:space-y-7">
 
             {/* Welcome Banner */}
-            <section className="flex flex-col justify-between gap-5 rounded-2xl bg-gradient-to-r from-[#0b1437] to-blue-700 p-5 text-white sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+            <section className="flex flex-col justify-between gap-5 rounded-lg bg-gradient-to-r from-gov to-brand p-5 text-white sm:flex-row sm:items-center sm:gap-6 sm:p-8">
 
                 <div className="min-w-0">
                     <p className="mb-2 text-sm text-blue-200">
@@ -60,7 +60,7 @@ function Home() {
                 <div className="flex w-full items-center sm:w-auto">
                     <Link
                         to="/report"
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-blue-700 transition hover:bg-blue-50 sm:w-auto"
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-brand transition hover:bg-blue-50 sm:w-auto"
                     >
                         <Plus size={19} />
                         Report a Problem
@@ -71,7 +71,7 @@ function Home() {
             {/* Statistics */}
             <section>
                 <div className="mb-4">
-                    <h2 className="text-lg font-bold text-[#0b1437]">
+                    <h2 className="text-lg font-bold text-gov">
                         Complaint Overview
                     </h2>
 
@@ -86,8 +86,8 @@ function Home() {
                         const Icon = stat.icon;
 
                         const colorClasses = {
-                            blue: "bg-blue-50 text-blue-600",
-                            amber: "bg-amber-50 text-amber-600",
+                            blue: "bg-blue-50 text-brand",
+                            red: "bg-red-50 text-red-600",
                             cyan: "bg-cyan-50 text-cyan-600",
                             green: "bg-green-50 text-green-600",
                         };
@@ -95,7 +95,7 @@ function Home() {
                         return (
                             <div
                                 key={stat.label}
-                                className="min-w-0 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5"
+                                className="min-w-0 rounded-lg border border-gray-100 bg-white p-4 shadow-sm sm:p-5"
                             >
                                 <div className="flex items-center justify-between gap-2">
                                     <p className="text-sm font-medium text-gray-500">
@@ -109,7 +109,7 @@ function Home() {
                                     </div>
                                 </div>
 
-                                <h3 className="mt-4 text-2xl font-bold text-[#0b1437] sm:mt-5 sm:text-3xl">
+                                <h3 className="mt-4 text-2xl font-bold text-gov sm:mt-5 sm:text-3xl">
                                     {stat.value}
                                 </h3>
 
@@ -126,11 +126,11 @@ function Home() {
             <section className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-5">
 
                 {/* Complaint Statistics */}
-                <div className="min-w-0 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm lg:col-span-2 sm:p-6">
+                <div className="min-w-0 rounded-lg border border-gray-100 bg-white p-4 shadow-sm lg:col-span-2 sm:p-6">
 
                     <div className="mb-6 flex items-center justify-between gap-3">
                         <div>
-                            <h2 className="font-bold text-[#0b1437]">
+                            <h2 className="font-bold text-gov">
                                 Complaint Statistics
                             </h2>
 
@@ -143,7 +143,7 @@ function Home() {
                     </div>
 
                     <div className="space-y-5">
-                        {[["Resolved", "bg-green-500"], ["In Progress", "bg-blue-500"], ["Pending", "bg-amber-500"]]
+                        {[["Resolved", "bg-green-500"], ["In Progress", "bg-blue-500"], ["Pending", "bg-red-500"]]
                             .map(([label, color]) => ({ label, color, value: count(label), total: complaints.length || 1 }))
                             .map((item) => (
                             <div key={item.label}>
@@ -171,12 +171,12 @@ function Home() {
                 </div>
 
                 {/* Recent Notifications */}
-                <div className="min-w-0 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
+                <div className="min-w-0 rounded-lg border border-gray-100 bg-white p-4 shadow-sm sm:p-6">
 
                     <div className="mb-5 flex items-center gap-2">
-                        <Bell size={20} className="text-blue-600" />
+                        <Bell size={20} className="text-brand" />
 
-                        <h2 className="font-bold text-[#0b1437]">
+                        <h2 className="font-bold text-gov">
                             Recent Notifications
                         </h2>
                     </div>
@@ -187,7 +187,7 @@ function Home() {
 
                             return (
                                 <div key={index} className="flex gap-3">
-                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-brand">
                                         <Icon size={17} />
                                     </div>
 
@@ -212,11 +212,11 @@ function Home() {
             </section>
 
             {/* Recent Complaints */}
-            <section className="min-w-0 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+            <section className="min-w-0 overflow-hidden rounded-lg border border-gray-100 bg-white shadow-sm">
 
                 <div className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:p-6">
                     <div>
-                        <h2 className="font-bold text-[#0b1437]">
+                        <h2 className="font-bold text-gov">
                             Recent Complaints
                         </h2>
 
@@ -227,7 +227,7 @@ function Home() {
 
                     <Link
                         to="/track"
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 transition hover:text-blue-800"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition hover:text-blue-800"
                     >
                         View all
                         <ArrowUpRight size={17} />
@@ -324,7 +324,7 @@ function Home() {
             {/* Information Note */}
             <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50 p-3 sm:p-4">
                 <AlertCircle
-                    className="mt-0.5 shrink-0 text-blue-600"
+                    className="mt-0.5 shrink-0 text-brand"
                     size={19}
                 />
 

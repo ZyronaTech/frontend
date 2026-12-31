@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { MapPin, Navigation, LoaderCircle } from "lucide-react";
 
 function LocationPicker({ value, onChange }) {
@@ -10,6 +10,19 @@ function LocationPicker({ value, onChange }) {
         address: "",
         latitude: null,
         longitude: null,
+    };
+
+    // GPS answers later, so read the newest form value, not the one at click time
+    const latest = useRef(location);
+    latest.current = location;
+
+    // Save coordinates only when both typed values are valid
+    const typeCoordinate = (key, text) => {
+        const next = { ...location, [key]: text };
+        const lat = Number(next.latText || NaN);
+        const lng = Number(next.lngText || NaN);
+        const valid = Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+        onChange({ ...next, latitude: valid ? lat : null, longitude: valid ? lng : null });
     };
 
     const detectLocation = () => {
@@ -27,9 +40,11 @@ function LocationPicker({ value, onChange }) {
                 const { latitude, longitude } = position.coords;
 
                 onChange({
-                    ...location,
+                    ...latest.current,
                     latitude,
                     longitude,
+                    latText: latitude.toFixed(6),
+                    lngText: longitude.toFixed(6),
                 });
 
                 setLoading(false);
@@ -69,7 +84,7 @@ function LocationPicker({ value, onChange }) {
                 type="button"
                 onClick={detectLocation}
                 disabled={loading}
-                className="flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-3 font-semibold text-blue-700 transition hover:bg-blue-100 disabled:opacity-60"
+                className="flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-3 font-semibold text-brand transition hover:bg-blue-100 disabled:opacity-60"
             >
                 {loading ? (
                     <LoaderCircle size={18} className="animate-spin" />
@@ -84,12 +99,28 @@ function LocationPicker({ value, onChange }) {
                 <p className="text-sm text-red-600">{error}</p>
             )}
 
+            <div className="grid gap-3 sm:grid-cols-2">
+                {[["latText", "Latitude", "17.6599"], ["lngText", "Longitude", "75.9064"]].map(([key, label, example]) => (
+                    <label key={key} className="block text-sm font-semibold text-slate-700">
+                        {label}
+                        <input
+                            type="number"
+                            step="any"
+                            value={location[key] ?? ""}
+                            onChange={(event) => typeCoordinate(key, event.target.value)}
+                            placeholder={`Example: ${example}`}
+                            className="field mt-1 font-normal"
+                        />
+                    </label>
+                ))}
+            </div>
+
             {location.latitude !== null &&
                 location.longitude !== null && (
                     <div className="rounded-xl border border-green-200 bg-green-50 p-4">
                         <div className="flex items-center gap-2 font-semibold text-green-800">
                             <MapPin size={18} />
-                            Coordinates detected
+                            Coordinates set
                         </div>
 
                         <p className="mt-2 text-sm text-green-700">

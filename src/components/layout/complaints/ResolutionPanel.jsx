@@ -62,7 +62,7 @@ function ResolutionPanel({ complaint }) {
     };
 
     return (
-        <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+        <section className="space-y-5 rounded-lg border border-slate-200 bg-white p-5 sm:p-6">
             <div className="flex items-center gap-3">
                 <div className="rounded-xl bg-green-100 p-3 text-green-700">
                     <ShieldCheck size={23} />
@@ -243,7 +243,7 @@ function ResolutionPanel({ complaint }) {
 
                             <button
                                 type="submit"
-                                className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700"
+                                className="rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand"
                             >
                                 Submit Feedback
                             </button>
@@ -253,7 +253,7 @@ function ResolutionPanel({ complaint }) {
             )}
 
             {message && (
-                <p className="rounded-lg bg-blue-50 p-3 text-sm text-blue-700">
+                <p className="rounded-lg bg-blue-50 p-3 text-sm text-brand">
                     {message}
                 </p>
             )}

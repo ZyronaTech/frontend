@@ -36,7 +36,7 @@ export default function ComplaintDetail() {
         {c.citizen_confirmed != null && <p className="text-sm font-semibold">{c.citizen_confirmed ? 'Citizen confirmed the fix' : 'Citizen says it is not fixed'}</p>}</section>
       <section className="card"><p>{c.description}</p>{c.note && <p className="mt-1 text-sm">Note: {c.note}</p>}
         <p className="mt-2 text-sm text-navy/60">{c.area}, {c.department}. Due {new Date(c.due_at).toLocaleString()}. {c.upvotes} upvotes.</p>
-        <a className="text-sm font-semibold text-brand" target="_blank" rel="noreferrer" href={`https://www.google.com/maps?q=${c.lat},${c.lng}`}>Open in Google Maps</a></section>
+        <a className="text-sm font-semibold text-brand" target="_blank" rel="noreferrer" href={`https://www.google.com/maps?q=${encodeURIComponent(c.lat !== '' ? `${c.lat},${c.lng}` : c.area)}`}>Open in Google Maps</a></section>
     </div><div className="space-y-4">
       {['Pending', 'Assigned'].includes(c.status) && <section className="card space-y-2"><h2 className="font-bold">Assign service man</h2>
         <select className="field" aria-label="Service man" value={man} onChange={e => setMan(e.target.value)}><option value="">Choose a person</option>{men.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</select>

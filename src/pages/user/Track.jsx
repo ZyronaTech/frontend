@@ -94,7 +94,7 @@ function Track() {
 
             {/* Page heading */}
             <div className="min-w-0">
-                <p className="mb-2 text-xs font-semibold tracking-wider text-blue-600 sm:text-sm">
+                <p className="mb-2 text-xs font-semibold tracking-wider text-brand sm:text-sm">
                     CITIZEN SERVICES
                 </p>
 
@@ -115,7 +115,7 @@ function Track() {
                         type="button"
                         onClick={() => setActiveFilter(status)}
                         aria-pressed={activeFilter === status}
-                        className={`min-w-0 rounded-2xl border p-3 text-left transition sm:p-4 ${activeFilter === status
+                        className={`min-w-0 rounded-lg border p-3 text-left transition sm:p-4 ${activeFilter === status
                                 ? "border-blue-500 bg-blue-50 ring-2 ring-blue-100"
                                 : "border-slate-200 bg-white hover:border-blue-300"
                             }`}
@@ -132,7 +132,7 @@ function Track() {
             </div>
 
             {/* Search and filters */}
-            <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
+            <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
 
                 {/* Search input */}
                 <div className="relative">
@@ -170,7 +170,7 @@ function Track() {
                                 onClick={() => setActiveFilter(status)}
                                 aria-pressed={activeFilter === status}
                                 className={`min-h-9 shrink-0 rounded-full px-4 py-2 text-xs font-semibold transition ${activeFilter === status
-                                        ? "bg-blue-600 text-white"
+                                        ? "bg-brand text-white"
                                         : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                                     }`}
                             >
@@ -197,7 +197,7 @@ function Track() {
 
                 {/* Empty states */}
                 {filteredComplaints.length === 0 ? (
-                    <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-12 text-center sm:px-6">
+                    <div className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-12 text-center sm:px-6">
 
                         {complaints.length === 0 ? (
                             <>
@@ -232,7 +232,7 @@ function Track() {
                                 <button
                                     type="button"
                                     onClick={clearFilters}
-                                    className="mt-4 rounded-lg px-3 py-2 text-sm font-semibold text-blue-600 transition hover:bg-blue-50"
+                                    className="mt-4 rounded-lg px-3 py-2 text-sm font-semibold text-brand transition hover:bg-blue-50"
                                 >
                                     Clear filters
                                 </button>
@@ -246,7 +246,7 @@ function Track() {
                         {filteredComplaints.map((complaint) => (
                             <article
                                 key={complaint.id || complaint.complaintId}
-                                className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
+                                className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm transition hover:shadow-md"
                             >
                                 <div className="flex min-w-0 flex-col gap-4 p-4 sm:flex-row sm:p-5">
 
@@ -264,7 +264,7 @@ function Track() {
 
                                         {/* ID and status */}
                                         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                                            <span className="break-all text-xs font-bold text-blue-600">
+                                            <span className="break-all text-xs font-bold text-brand">
                                                 {complaint.complaintId}
                                             </span>
 
@@ -317,7 +317,7 @@ function Track() {
                                             onClick={() =>
                                                 setSelectedComplaint(complaint)
                                             }
-                                            className="mt-4 flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-100 sm:w-fit"
+                                            className="mt-4 flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-brand transition hover:bg-blue-100 sm:w-fit"
                                         >
                                             <Eye size={16} />
                                             View Details

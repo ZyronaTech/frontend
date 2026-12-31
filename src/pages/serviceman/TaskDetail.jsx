@@ -26,7 +26,7 @@ export default function TaskDetail() {
     <div className="flex gap-1"><Badge>{c.severity}</Badge><Badge>{c.status}</Badge></div>
     <ProofView before={c.before_photo} after={c.after_photo} />
     <p className="card">{c.description}<span className="block text-sm">{c.area}. Due {new Date(c.due_at).toLocaleString()}</span>
-      <a className="font-semibold text-brand underline" target="_blank" rel="noreferrer" href={`https://www.google.com/maps?q=${c.lat},${c.lng}`}>Open map</a></p>
+      <a className="font-semibold text-brand underline" target="_blank" rel="noreferrer" href={`https://www.google.com/maps?q=${encodeURIComponent(c.lat !== '' ? `${c.lat},${c.lng}` : c.area)}`}>Open map</a></p>
     <ErrorBox message={error} />
     {c.status === 'Assigned' && <button className="btn w-full" disabled={busy} onClick={() => run(() => api.start(c.id))}>Start work</button>}
     {c.status === 'In Progress' && (busy ? <p role="status">Checking photo…</p> : <LiveCamera onPhoto={send} />)}

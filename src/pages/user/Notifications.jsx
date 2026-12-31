@@ -64,7 +64,7 @@ function Notifications() {
             default:
                 return (
                     <Info
-                        className="text-blue-600"
+                        className="text-brand"
                         size={21}
                     />
                 );
@@ -77,7 +77,7 @@ function Notifications() {
             {/* Page heading */}
             <div className="flex min-w-0 flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div className="min-w-0">
-                    <p className="mb-2 text-xs font-semibold tracking-wider text-blue-600 sm:text-sm">
+                    <p className="mb-2 text-xs font-semibold tracking-wider text-brand sm:text-sm">
                         CITIZEN SERVICES
                     </p>
 
@@ -97,7 +97,7 @@ function Notifications() {
                         onClick={() =>
                             dispatch(markAllNotificationsRead())
                         }
-                        className="flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-50 px-4 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:w-fit"
+                        className="flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-50 px-4 py-3 text-sm font-semibold text-brand transition hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 sm:w-fit"
                     >
                         <CheckCheck size={18} />
                         Mark all as read
@@ -108,7 +108,7 @@ function Notifications() {
             {/* Notification summary */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4">
 
-                <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+                <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 sm:p-5">
                     <p className="text-xs font-medium text-slate-500 sm:text-sm">
                         Total notifications
                     </p>
@@ -118,12 +118,12 @@ function Notifications() {
                     </p>
                 </div>
 
-                <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+                <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-4 sm:p-5">
                     <p className="text-xs font-medium text-slate-500 sm:text-sm">
                         Unread notifications
                     </p>
 
-                    <p className="mt-2 text-2xl font-bold tabular-nums text-blue-600 sm:text-3xl">
+                    <p className="mt-2 text-2xl font-bold tabular-nums text-brand sm:text-3xl">
                         {unreadCount}
                     </p>
                 </div>
@@ -131,7 +131,7 @@ function Notifications() {
 
             {/* Empty state */}
             {notifications.length === 0 ? (
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-4 py-14 text-center sm:px-6">
+                <div className="rounded-lg border border-dashed border-slate-300 bg-white px-4 py-14 text-center sm:px-6">
                     <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-slate-50">
                         <Bell
                             size={32}
@@ -155,7 +155,7 @@ function Notifications() {
                     {notifications.map((notification) => (
                         <article
                             key={notification.id}
-                            className={`flex min-w-0 gap-3 rounded-2xl border p-3 transition sm:gap-4 sm:p-5 ${notification.isRead
+                            className={`flex min-w-0 gap-3 rounded-lg border p-3 transition sm:gap-4 sm:p-5 ${notification.isRead
                                     ? "border-slate-200 bg-white"
                                     : "border-blue-200 bg-blue-50/50"
                                 }`}
@@ -177,7 +177,7 @@ function Notifications() {
 
                                     {!notification.isRead && (
                                         <span
-                                            className="h-2 w-2 shrink-0 rounded-full bg-blue-600"
+                                            className="h-2 w-2 shrink-0 rounded-full bg-brand"
                                             aria-label="Unread notification"
                                             title="Unread"
                                         />
@@ -207,7 +207,7 @@ function Notifications() {
                                                     )
                                                 )
                                             }
-                                            className="min-h-8 text-xs font-semibold text-blue-700 transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                                            className="min-h-8 text-xs font-semibold text-brand transition hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                                         >
                                             Mark as read
                                         </button>

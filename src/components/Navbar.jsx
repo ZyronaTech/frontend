@@ -1,10 +1,17 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Link } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { logout as loggedOut } from '../store/authSlice'
 import { SITE } from '../config'
 
+const links = {
+  citizen: [['/dashboard', 'Home'], ['/report', 'Report a problem'], ['/track', 'Track complaint'], ['/notifications', 'Notifications']],
+  serviceman: [['/tasks', 'My tasks']],
+  admin: [['/admin', 'Complaint register']],
+}
+
 export default function Navbar() {
+  const unread = useSelector(s => s.complaints.notifications.filter(n => !n.isRead).length)
   const dispatch = useDispatch()
   const user = useSelector(s => s.auth.user)
   const [contrast, setContrast] = useState(() => 'contrast' in document.documentElement.dataset)
@@ -28,7 +35,8 @@ export default function Navbar() {
         <p className="font-semibold">{SITE.government}</p><p className="text-sm text-navy/70">{SITE.app}</p></div>
     </div></div>
     <nav aria-label="Main" className="bg-brand text-white"><div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-4">
-      <Link to={user?.role === 'serviceman' ? '/tasks' : '/admin'} className="rounded-t-xl border-b-4 border-cyan bg-gov px-4 py-3 font-semibold">{user?.role === 'serviceman' ? 'My tasks' : 'Complaint register'}</Link>
+      <div className="flex overflow-x-auto">{(links[user?.role] || []).map(([to, label]) =>
+        <NavLink key={to} to={to} className="shrink-0 border-b-4 border-transparent px-4 py-3 font-semibold aria-[current=page]:border-cyan aria-[current=page]:bg-gov">{label}{to === '/notifications' && unread > 0 && ` (${unread})`}</NavLink>)}</div>
       {user && <div className="flex items-center gap-4 text-sm"><span>Signed in: {user.name}</span>
         <button className="my-1 min-h-10 cursor-pointer rounded-xl border border-white px-3" onClick={() => dispatch(loggedOut())}>Log out</button></div>}
     </div></nav>

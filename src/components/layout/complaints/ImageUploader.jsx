@@ -65,7 +65,7 @@ function ImageUploader({ value, onChange, onError }) {
 
             {/* Image preview */}
             {preview ? (
-                <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-slate-200">
+                <div className="relative w-full max-w-md overflow-hidden rounded-lg border border-slate-200">
 
                     <img
                         src={preview}
@@ -101,11 +101,11 @@ function ImageUploader({ value, onChange, onError }) {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={loading}
-                    className="flex min-h-44 w-full max-w-md flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center transition hover:border-blue-500 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex min-h-44 w-full max-w-md flex-col items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-slate-50 p-6 text-center transition hover:border-blue-500 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                     <UploadCloud
                         size={32}
-                        className="mb-3 text-blue-600"
+                        className="mb-3 text-brand"
                     />
 
                     <span className="font-semibold text-slate-800">
@@ -124,7 +124,7 @@ function ImageUploader({ value, onChange, onError }) {
             {loading && (
                 <p
                     role="status"
-                    className="text-sm text-blue-600"
+                    className="text-sm text-brand"
                 >
                     Compressing image...
                 </p>

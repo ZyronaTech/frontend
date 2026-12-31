@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { api } from '../../api/endpoints'
 import { photoUrl } from '../../api/client'
+import ComplaintMap from '../../components/ComplaintMap'
 import Badge from '../../components/Badges'
 import Loader from '../../components/Loader'
 import ErrorBox from '../../components/ErrorBox'
@@ -44,6 +45,7 @@ export default function Dashboard() {
     <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-white" role="img" aria-label={parts.map(([k, n]) => `${n}: ${stats[k]}`).join(', ')}>
       {parts.map(([k, n, color]) => stats[k] > 0 && <span key={k} title={`${n}: ${stats[k]}`} className={color} style={{ flexGrow: stats[k] }} />)}
     </div>
+    <ComplaintMap items={shown} />
     <nav className="flex gap-1 overflow-x-auto border-b-2 border-gov/20" aria-label="Queues">{Object.keys(queues).map(n =>
       <button key={n} aria-pressed={queue === n} onClick={() => set('queue', n === 'All' ? '' : n)} className="min-h-11 shrink-0 cursor-pointer rounded-t-xl px-4 font-semibold aria-pressed:bg-gov aria-pressed:text-white">{n} ({items.filter(queues[n]).length})</button>)}</nav>
     <div className="grid gap-2 sm:grid-cols-[2fr_1fr_1fr_1fr_auto]">

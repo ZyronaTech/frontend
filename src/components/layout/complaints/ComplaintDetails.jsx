@@ -64,13 +64,13 @@ function ComplaintDetails({ complaint, onClose }) {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="complaint-details-title"
-                className="flex max-h-[95dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl sm:max-h-[90dvh]"
+                className="flex max-h-[95dvh] w-full max-w-3xl flex-col overflow-hidden rounded-lg bg-white shadow-2xl sm:max-h-[90dvh]"
             >
 
                 {/* Modal header */}
                 <div className="sticky top-0 z-20 flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
                     <div className="min-w-0">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-brand">
                             Complaint details
                         </p>
 
@@ -160,7 +160,7 @@ function ComplaintDetails({ complaint, onClose }) {
                         <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-700">
                             <MapPin
                                 size={17}
-                                className="shrink-0 text-blue-600"
+                                className="shrink-0 text-brand"
                             />
 
                             Complaint location
@@ -201,7 +201,7 @@ function ComplaintDetails({ complaint, onClose }) {
                         <div className="mb-5 flex items-center gap-2">
                             <FileText
                                 size={19}
-                                className="shrink-0 text-blue-600"
+                                className="shrink-0 text-brand"
                             />
 
                             <h3 className="font-bold text-slate-900">
@@ -222,7 +222,7 @@ function ComplaintDetails({ complaint, onClose }) {
                                     >
                                         {/* Timeline indicator */}
                                         <div className="flex shrink-0 flex-col items-center">
-                                            <div className="z-10 flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700">
+                                            <div className="z-10 flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-brand">
                                                 {index + 1}
                                             </div>
 
