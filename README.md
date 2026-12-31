@@ -1,10 +1,14 @@
-# FixProof Frontend
+# FixProof frontend
 
-```
-npm install
-npm run dev   # http://localhost:5173
-```
+## Run on your computer
+    npm install
+    npm run dev
+Open http://localhost:5173 (start the backend first).
 
-Demo accounts (password demo123): citizen 9000000001, admin 9000000002, service man 9000000003.
+## Put it online (Vercel or Netlify)
+1. Push this folder to its own GitHub repository.
+2. Import it. Build command: npm run build. Output folder: dist
+3. Add the environment variable VITE_API_URL = your backend address, then deploy.
+4. Put this site's address into FRONTEND_ORIGIN on the backend.
 
-Demo mode: data is saved in the browser only. There is no backend or AI yet, so every after photo goes to admin review.
+Camera and location need HTTPS (or localhost). Both hosts give HTTPS.
